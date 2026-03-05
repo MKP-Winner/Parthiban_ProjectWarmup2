@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink:        #1a1410;
+  --parchment:  #f0ead8;
+  --aged:       #c9b99a;
+  --rust:       #7c3b2a;
+  --shadow:     rgba(0, 0, 0, 0.6);
+  --glow:       rgba(180, 130, 70, 0.15);
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  background-color: #0d0b08;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(100, 60, 20, 0.25) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  color: var(--parchment);
+  font-family: 'IM Fell English', Georgia, serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  text-align: center;
+  padding: 3rem 1rem 1.5rem;
+  border-bottom: 1px solid rgba(201, 185, 154, 0.2);
+  width: 100%;
+}
+
+#story-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--parchment);
+  text-shadow:
+    0 0 40px rgba(180, 130, 70, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.8);
+  animation: flicker 8s infinite;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--aged);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+  opacity: 0.8;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  padding: 2.5rem 1rem 2rem;
+}
+
+.scene-wrapper {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.node-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--aged);
+  letter-spacing: 0.08em;
+  text-align: center;
+  min-height: 1.6rem; /* reserve space even when empty */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.node-title.visible {
+  opacity: 1;
+}
+
+#scene-image {
+  width: 100%;
+  max-width: 680px;
+  height: 380px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border: 1px solid rgba(201, 185, 154, 0.25);
+  box-shadow:
+    0 0 0 4px rgba(0, 0, 0, 0.6),
+    0 8px 40px rgba(0, 0, 0, 0.8),
+    inset 0 0 60px rgba(0, 0, 0, 0.4);
+  filter: sepia(30%) contrast(1.05) brightness(0.85);
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+#scene-text {
+  max-width: 620px;
+  line-height: 1.85;
+  font-size: 1rem;
+  color: var(--parchment);
+  text-align: center;
+  font-style: italic;
+  padding: 0 0.5rem;
+  transition: opacity 0.4s ease;
+}
+
+#choices-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 480px;
+  min-height: 1rem; /* placeholder spacing */
+}
+
+#choices-container button {
+  background: transparent;
+  border: 1px solid var(--aged);
+  color: var(--parchment);
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 0.9rem;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+#choices-container button:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--parchment);
+}
+
+.no-exit {
+  text-align: center;
+  font-style: italic;
+  color: var(--rust);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 1.2rem 1rem 1.8rem;
+  border-top: 1px solid rgba(201, 185, 154, 0.12);
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--aged);
+  opacity: 0.55;
+  letter-spacing: 0.04em;
+}
+
+.hint code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+
+@keyframes flicker {
+  0%, 93%, 100%  { opacity: 1; }
+  94%            { opacity: 0.85; }
+  95%            { opacity: 1; }
+  97%            { opacity: 0.75; }
+  98%            { opacity: 1; }
+}
+
+.fade-out {
+  opacity: 0 !important;
+}
+
+@media (max-width: 600px) {
+  #scene-image {
+    height: 240px;
+  }
+
+  #scene-text {
+    font-size: 0.95rem;
+  }
+}
